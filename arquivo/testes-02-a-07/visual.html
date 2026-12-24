@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Testes 2 a 7</title><link rel="stylesheet" href="../_base/base.css"><main><h1>Testes 2 a 7: uma amostra de cada</h1><p class="sub">Café Aurora é uma empresa inventada. Cada quadro é uma cena do vídeo, com o texto na tela e a fala embaixo.</p><div id="g"></div></main><script src="../_base/cenas.js"></script><script>
+const e='#26120a',c='#fff8ea',l='#e8762c';
+g.innerHTML=
+T(2,'Ideia de vídeo curto','Tema: bastidores. Mostrar algo que o cliente nunca vê desperta curiosidade e só precisa de um celular.',F('O 1º café do dia vai pro ralo','"O primeiro café do dia a gente joga fora. Ele serve para acertar a moagem."',e,'#ffb37d',use('copo',135,235,1.5,150)+`<path d="M135 300V395" stroke="#7a4326" stroke-width="20"/><ellipse cx="135" cy="410" rx="95" ry="24" fill="#8a9a92"/><ellipse cx="135" cy="410" rx="28" ry="8" fill="#26120a"/>`))+
+T(3,'Legenda com chamada','Para o Reel do preparo do cappuccino. A chamada pede só uma coisa: enviar a um amigo.',`<div class="papel"><p><b>Se o leite ferveu, a espuma do cappuccino já era.</b></p><p>Tire do fogo quando a leiteira ficar quente demais para segurar. É aí que ele fica cremoso.</p><p>Mande para aquela pessoa que sempre esquece o leite no fogão.</p><p style="color:#a8430a">#cappuccino #cafeemcasa #cafeteria #receitadecafe</p></div>`)+
+T(4,'Roteiro de Reel','Assinatura mensal, R$ 59. São 20 segundos em 4 cenas.',
+F('7h. Sem café.','"Sete da manhã e acabou o café."','#8a9a92',e,mesaX('#5f6f68')+use('pote',135,325,1.1),'0 a 3 s')+
+F('Todo mês igual','"E eu só descubro com o pote na mão."','#f3d9ae',e,use('rosto',135,265,1.2)+use('pote',135,415,.7),'3 a 8 s')+
+F('Chegou antes de acabar','"Agora ele chega em casa todo mês."',l,e,use('porta',135,330,1)+use('caixa',150,440,1),'8 a 15 s')+
+F('R$ 59 por mês','"Mande para quem já ficou sem café numa segunda."','#3a2015',c,use('pacote',90,310,.9)+use('caneca',188,350,.8),'15 a 20 s'))+
+T(5,'O mesmo roteiro no TikTok','O que mudou: começa no meio da confusão, tem 12 segundos em vez de 20, usa mais humor e o fim emenda no começo.',
+F('Dia 1 sem café','"Dia 1 sem café. Já briguei com a torradeira."','#d1321f',c,use('rosto',135,300,1.5),'0 a 3 s')+
+F('Assinei. R$ 59.','"Assinei um café que chega todo mês."','#8a9a92',e,use('caixa',135,330,1.9),'3 a 8 s')+
+F('Dia 2 com café','"Dia 2. Pedi desculpas à torradeira."','#ffd58a',e,mesaX('#7a4326')+use('vapor',131,265,1.1)+use('caneca',128,340,1.2),'8 a 12 s'))+
+T(6,'Roteiro de YouTube Shorts','3 erros ao fazer café em casa, em 30 segundos. A última fala leva de volta à primeira.',
+F('3 erros no seu café','"Seu café fica ruim por um destes 3 erros."',e,'#ffb37d',use('caneca',128,330,1.2)+use('x',135,330,1.6),'0 a 3 s')+
+F('1. Medir no olho','"Use 10 g de pó por xícara."','#c99a6b',e,use('colher',95,330,1.2),'3 a 12 s')+
+F('2. Guardar na geladeira','"Ele pega umidade e cheiro. Use pote fechado."','#8a9a92',e,use('geladeira',135,335,1),'12 a 21 s')+
+F('3. Moer tudo de uma vez','"Moa só o que vai usar. E o seu erro, qual é?"',l,e,chuva(34,50,170,260,170),'21 a 30 s'))+
+T(7,'Conserto de roteiro fraco','O original gasta 3 frases sem dizer nada concreto: abre com cumprimento, elogia sem provar e convida sem motivo.',
+F('(sem texto)','<b>Antes</b>"Oi, gente, hoje vim falar do nosso café. Ele é muito bom. Venham conhecer."','#b9b2a6','#555',use('rosto',135,300,1.3))+
+F('R$ 14 e 5 minutos','<b>Depois</b>"Seu intervalo tem 5 minutos? Dá tempo de um cappuccino. Custa R$ 14 e sai na hora."','#ffd58a',e,mesaX('#3a2015')+use('vapor',131,270,1.1)+use('caneca',128,345,1.2)));
+function mesaX(c){return `<rect y="395" width="270" height="85" fill="${c}"/>`}
+</script></html>

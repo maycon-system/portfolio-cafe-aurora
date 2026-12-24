@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teste 1: ganchos do Kit Manhã Aurora</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:#f7ecd9;color:#3a2015;font-family:"Segoe UI",system-ui,sans-serif;padding:48px 32px}
+main{max-width:1500px;margin:auto}
+h1{font-size:42px;line-height:1.1;letter-spacing:-.02em}
+.sub{font-size:19px;margin:12px 0 36px;max-width:760px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:36px 24px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:680px){body{padding:28px 16px}h1{font-size:30px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 14px}}
+.tela{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16}
+.top .tela{outline:6px solid #e8762c;outline-offset:3px}
+svg{display:block;width:100%;height:100%}
+.txt{position:absolute;top:9%;left:7%;right:7%;text-align:center;font-weight:800;font-size:clamp(17px,1.75vw,27px);line-height:1.15;text-wrap:balance}
+@media(max-width:1100px){.txt{font-size:clamp(16px,3.6vw,30px)}}
+.fala{font-size:17px;line-height:1.4;margin-top:16px;font-weight:600}
+.n{font-size:14px;margin-top:6px;color:#75503a;line-height:1.4}
+.top .n{color:#a8430a;font-weight:700}
+</style></head><body><main>
+<h1>10 ganchos para o Kit Manhã Aurora</h1>
+<p class="sub">Cada quadro mostra o começo de um Reel: o texto na tela e a primeira imagem. Abaixo dele está a frase falada. Os 3 com borda laranja são os melhores.</p>
+<div class="grid" id="g"></div></main>
+<script>
+const use=(id,x,y,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${S[id]}</g>`;
+const S={
+bean:`<ellipse rx="13" ry="18" fill="#6b3a20"/><path d="M0-17C7-6-7 6 0 17" fill="none" stroke="#2c140a" stroke-width="3"/>`,
+copo:`<path d="M-24-34H24L17 38H-17Z" fill="#fff8ea"/><path d="M-22-10H22L19 18H-19Z" fill="#e8762c"/><rect x="-28" y="-43" width="56" height="11" rx="4" fill="#3a2015"/>`,
+caneca:`<path d="M42-22h14a22 22 0 0 1 0 50H40" fill="none" stroke="#e8762c" stroke-width="11"/><path d="M-46-42H46V32a18 18 0 0 1-18 18H-28A18 18 0 0 1-46 32Z" fill="#e8762c"/><ellipse cy="-42" rx="46" ry="10" fill="#3a1a0c"/><text y="16" text-anchor="middle" font-size="22" font-weight="800" fill="#fff8ea">aurora</text>`,
+vapor:`<g fill="none" stroke="#fff8ea" stroke-width="6" stroke-linecap="round" opacity=".75"><path d="M-20 0c-12-16 12-26 0-46"/><path d="M4 0c-12-16 12-26 0-46"/><path d="M28 0c-12-16 12-26 0-46"/></g>`,
+pacote:`<path d="M-44-66H44L50 70H-50Z" fill="#7a4326"/><rect x="-46" y="-82" width="92" height="20" rx="3" fill="#5b2f19"/><rect x="-35" y="-32" width="70" height="66" rx="5" fill="#fff8ea"/><text y="-4" text-anchor="middle" font-size="17" font-weight="800" fill="#3a2015">Café</text><text y="16" text-anchor="middle" font-size="17" font-weight="800" fill="#e8762c">Aurora</text><text y="56" text-anchor="middle" font-size="13" fill="#fff8ea">250 g</text>`,
+relogio:`<circle cx="-32" cy="-48" r="17" fill="#e8762c"/><circle cx="32" cy="-48" r="17" fill="#e8762c"/><circle r="56" fill="#e8762c"/><circle r="45" fill="#fff8ea"/><path d="M0 0V-34M0 0L-13 22" stroke="#3a2015" stroke-width="7" stroke-linecap="round"/><path d="M-34 46l-12 18M34 46l12 18" stroke="#3a2015" stroke-width="9" stroke-linecap="round"/>`
+};
+const mesa=(c,y=390)=>`<rect y="${y}" width="270" height="${480-y}" fill="${c}"/>`;
+let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
+const chuva=(n,x,w,y,h,s=1)=>Array.from({length:n},()=>use('bean',x+rnd()*w,y+rnd()*h,s*(.8+rnd()*.4),rnd()*180)).join('');
+const D=[
+[1,'6 cappuccinos: R$ 84. Isto: R$ 79','Seis cappuccinos custam mais que isto aqui.','#5b2f19','#fff8ea',()=>mesa('#3a2015',400)+[0,1,2].map(i=>use('copo',35+i*39,268,.68)+use('copo',35+i*39,362,.68)).join('')+`<path d="M140 180V385" stroke="#fff8ea" stroke-width="2" stroke-dasharray="6 7"/>`+use('pacote',205,238,.8)+use('caneca',194,362,.72)],
+[1,'Moído há quantos meses?','Seu café não é ruim. Ele foi moído há meses.','#d9c3a0','#3a2015',()=>`<rect x="135" width="135" height="480" fill="#e8762c"/><path d="M0 420Q65 230 135 420V480H0Z" fill="#8d7762"/><path d="M20 425Q65 300 115 425" fill="#7a6552"/>`+chuva(48,150,106,290,180)],
+[1,'Meu despertador tem cheiro','Sete da manhã. Este é o meu despertador.','#26120a','#ffb37d',()=>chuva(17,75,120,165,125)+`<path d="M35 290H235L175 380H95Z" fill="#e8762c"/><rect x="85" y="376" width="100" height="104" fill="#fff8ea"/><circle cx="135" cy="425" r="24" fill="#3a2015"/><path d="M135 425L152 408" stroke="#e8762c" stroke-width="6" stroke-linecap="round"/>`],
+[0,'Café de ontem, de novo?','Você trabalha em casa e toma café de ontem?','#8a9a92','#26120a',()=>mesa('#5f6f68')+`<rect x="18" y="205" width="234" height="185" rx="12" fill="#2b2b2b"/><rect x="32" y="222" width="160" height="150" rx="8" fill="#ffd58a"/><ellipse cx="110" cy="352" rx="66" ry="11" fill="#fff8ea"/><text x="222" y="250" text-anchor="middle" font-size="17" font-weight="700" fill="#ffb37d">0:47</text><g fill="#777"><circle cx="222" cy="285" r="10"/><circle cx="222" cy="315" r="10"/><circle cx="222" cy="345" r="10"/></g>`+use('caneca',105,302,.9)],
+[0,'25 cafés neste pacote','Isto aqui são 25 manhãs.','#e8762c','#26120a',()=>mesa('#fff8ea',395)+use('pacote',178,205,.95,-128)+chuva(12,65,55,245,110,.9)+chuva(38,35,190,375,65)],
+[0,'R$ 3,16 por xícara','Fiz a conta do meu café: R$ 3,16.','#c99a6b','#26120a',()=>`<g transform="rotate(-5 110 290)"><rect x="25" y="180" width="165" height="215" fill="#fff8ea"/><g font-family="Segoe Print,cursive" font-size="21" fill="#3a2015"><text x="42" y="225">R$ 79</text><text x="42" y="262">÷ 25 xícaras</text><path d="M40 280H172" stroke="#3a2015" stroke-width="2"/><text x="42" y="322" font-size="28" font-weight="700" fill="#c2500f">R$ 3,16</text></g></g><path d="M165 330L225 235" stroke="#26120a" stroke-width="10" stroke-linecap="round"/>`+use('caneca',186,412,.85)],
+[0,'7 dias moendo na hora','Passei 7 dias moendo café na hora.','#3a2015','#fff8ea',()=>[1,2,3,4,5,6,7].map(i=>{const a=i<4?[55+(i-1)*80,215]:i<6?[95+(i-4)*80,310]:[95+(i-6)*80,405];return `<circle cx="${a[0]}" cy="${a[1]}" r="35" fill="#fff8ea"/><circle cx="${a[0]}" cy="${a[1]}" r="27" fill="#7a4326"/><text x="${a[0]}" y="${a[1]+9}" text-anchor="middle" font-size="26" font-weight="800" fill="#fff8ea">${i}</text>`}).join('')],
+[0,'3 passos, sem barista','Café de cafeteria em casa, em 3 passos.','#7a4326','#fff8ea',()=>mesa('#3a2015')+use('vapor',131,255,1.3)+use('caneca',128,335,1.45)],
+[0,'Só funciona depois do café','Presente para quem só funciona depois do café.','#f3d9ae','#26120a',()=>`<path d="M45 480Q50 350 135 350T225 480Z" fill="#8a9a92"/><circle cx="135" cy="275" r="62" fill="#c98f66"/><path d="M70 270C50 200 85 215 80 185C105 205 112 175 130 195C145 165 160 200 178 185C175 215 215 205 200 272C185 235 95 232 70 270Z" fill="#3a2015"/><path d="M98 280h26M146 280h26" stroke="#26120a" stroke-width="5" stroke-linecap="round"/><path d="M99 290q12 7 24 0M147 290q12 7 24 0" stroke="#8a5a3c" stroke-width="3" fill="none"/><path d="M122 314q13-8 26 0" stroke="#26120a" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="75" y="395" width="120" height="85" fill="#e8762c"/><path d="M135 395V480M135 395q-34-32-36-8t36 8q34-32 36-8t-36 8" stroke="#fff8ea" stroke-width="8" fill="none"/>`],
+[0,'Amanhã, 7h: você','Amanhã, às 7h, você vai querer isto.','#ffb37d','#26120a',()=>mesa('#7a4326')+use('vapor',186,265,.8)+use('caneca',186,330,.88)+use('relogio',76,342,.9)]
+];
+g.innerHTML=D.map((d,i)=>`<article class="${d[0]?'top':''}"><div class="tela" style="background:${d[3]}"><svg viewBox="0 0 270 480" aria-hidden="true">${d[5]()}</svg><div class="txt" style="color:${d[4]}">${d[1]}</div></div><p class="fala">"${d[2]}"</p><p class="n">Gancho ${i+1}${d[0]?', entre os 3 melhores':''}</p></article>`).join('');
+</script></body></html>

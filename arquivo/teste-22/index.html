@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Calculadora de parcelas</title><style>
+*{box-sizing:border-box;margin:0}body{background:#f7ecd9;color:#3a2015;font-family:"Segoe UI",system-ui,sans-serif;padding:32px 20px}main{max-width:560px;margin:auto}h1{font-size:34px;letter-spacing:-.02em;margin-bottom:24px}
+form{display:grid;grid-template-columns:1.3fr 1fr 1.2fr;gap:14px}label{font-weight:600;font-size:15px;display:grid;gap:6px;align-content:end}input{font:inherit;font-size:20px;width:100%;padding:11px 12px;border:1.5px solid #8b6a52;border-radius:8px;background:#fffaf0;color:inherit}input:focus-visible{outline:3px solid #a8430a;outline-offset:2px}
+output{display:block;margin-top:24px;background:#3a2015;color:#fff8ea;border-radius:14px;padding:26px;font-size:18px;line-height:1.6;font-variant-numeric:tabular-nums}output b{display:block;font-size:38px;line-height:1.15;margin-bottom:8px}
+@media(max-width:480px){form{grid-template-columns:1fr 1fr}label:first-child{grid-column:1/-1}}</style>
+<main><h1>Calculadora de parcelas</h1><form onsubmit="return false"><label>Valor (R$)<input id="v" inputmode="decimal" value="79"></label><label>Parcelas<input id="n" type="number" min="1" step="1" value="3"></label><label>Juros ao mês (%)<input id="j" inputmode="decimal" value="0"></label></form><output id="r" for="v n j"></output></main>
+<script src="parcelas.js"></script><script>
+const $=i=>document.getElementById(i),R=x=>x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),N=i=>{const s=$(i).value.trim();return s?Number(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s):NaN};
+const q=new URLSearchParams(location.search);if(q.has('j'))$('j').value=q.get('j');
+function calc(){const o=$('r');try{const p=parcelar(N('v'),N('n'),N('j')),[a]=p.parcelas,u=p.parcelas.at(-1);const b=document.createElement('b');b.textContent=p.parcelas.length+'x de '+R(u);
+o.replaceChildren(b,(a!==u?'A primeira é de '+R(a)+'. ':'')+'Total: '+R(p.total)+(p.juros>0?', com '+R(p.juros)+' de juros.':', sem juros.'))}catch(e){o.textContent=e.message}}
+document.querySelector('form').addEventListener('input',calc);calc();</script></html>
